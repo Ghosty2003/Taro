@@ -1,0 +1,29 @@
+For generating map:roslaunch planning planner_car.launch num_vertices:=400 connection_radius:=4 curvature:=1.5 num_goals:=8
+pid:
+  kp: 0.25
+  kd: 0.1
+pp:
+  distance_lookahead: 0.2
+  #0.4 is better for anything except saw!
+mpc:
+  error_w: 0.6
+  min_delta: -0.2
+  max_delta: 0.2
+  K: 5
+  T: 22
+  distance_lookahead: 0.55
+  use_costmap: false # Change this to use LiDAR-created costmap
+
+motion_params:
+  vel_std:    0.08
+  delta_std:  0.1
+  x_std:      0.05
+  y_std:      0.02
+  theta_std:  0.08
+
+sensor_params:
+  hit_std:    0.5
+  z_hit:      0.8
+  z_short:    0.05
+  z_max:      0.05
+  z_rand:     0.2
